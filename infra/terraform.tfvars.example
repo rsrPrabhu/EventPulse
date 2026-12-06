@@ -1,0 +1,19 @@
+subscription_id = "replace-with-your-azure-subscription-id"
+github_oidc_subject = "repo:YOUR_GITHUB_OWNER/EventPulse:ref:refs/heads/main"
+
+project_name = "eventpulse"
+environment  = "dev"
+azure_region = "canadacentral"
+
+tags = {
+  application = "event-pulse"
+  owner       = "prabhakaran"
+  managed_by  = "terraform"
+}
+
+vnet_address_space                     = ["10.20.0.0/16"]
+aks_subnet_address_prefixes            = ["10.20.1.0/24"]
+private_endpoint_subnet_address_prefixes = ["10.20.2.0/24"]
+
+aks_node_count = 1
+aks_vm_size    = "Standard_D2as_v7"

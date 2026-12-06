@@ -1,0 +1,6 @@
+resource_group_name  = "rg-notes-tfstate-dev"
+storage_account_name = "replace-after-bootstrap-apply"
+container_name       = "tfstate"
+key                  = "notes-dev.terraform.tfstate"
+use_cli              = true
+use_azuread_auth     = true

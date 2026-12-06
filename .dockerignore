@@ -1,0 +1,15 @@
+node_modules
+dist
+.terraform
+.terraform/**
+.git
+.gitignore
+.env
+.env.*
+npm-debug.log*
+README.md
+bootstrap
+infra
+k8s
+monitoring
+.github

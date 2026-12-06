@@ -1,0 +1,61 @@
+name: Push EventPulse Image to ACR
+
+on:
+  push:
+    branches:
+      - main
+    # The workflow's own GitOps tag commit must not start another build.
+    paths-ignore:
+      - gitops/clusters/dev/event-pulse-helmrelease.yaml
+  workflow_dispatch:
+
+permissions:
+  # Needed to commit the newly built image SHA to the GitOps definition.
+  contents: write
+  id-token: write
+
+env:
+  ACR_NAME: ${{ secrets.AZURE_ACR_NAME }}
+  ACR_LOGIN_SERVER: ${{ secrets.AZURE_ACR_LOGIN_SERVER }}
+
+jobs:
+  build-and-push:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Authenticate to Azure using OIDC
+        uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Authenticate Docker to ACR
+        run: az acr login --name "$ACR_NAME"
+
+      - name: Build and push a Linux image
+        run: |
+          docker buildx build --platform linux/amd64 --push \
+            --tag "$ACR_LOGIN_SERVER/event-pulse:${{ github.sha }}" \
+            .
+
+      - name: Update the GitOps image tag
+        env:
+          IMAGE_TAG: ${{ github.sha }}
+        run: |
+          sed -i "s|      tag: .*|      tag: ${IMAGE_TAG}|" \
+            gitops/clusters/dev/event-pulse-helmrelease.yaml
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add gitops/clusters/dev/event-pulse-helmrelease.yaml
+
+          if git diff --cached --quiet; then
+            echo "GitOps image tag is already ${IMAGE_TAG}; nothing to commit."
+            exit 0
+          fi
+
+          git commit -m "Deploy event-pulse ${IMAGE_TAG}"
+          git push
