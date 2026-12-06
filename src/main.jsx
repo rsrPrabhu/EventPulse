@@ -75,14 +75,6 @@ function App() {
     } catch (err) { publishMessage(err.message, true); }
     finally { setBusy(false); }
   }
-  async function register(e) {
-    e.preventDefault();
-    if (!selectedEventId) return;
-    await perform(() => request('/api/events/' + encodeURIComponent(selectedEventId) + '/register', {
-      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(registration)
-    }), 'Attendee registered.');
-    // Clear only after a successful response, in the handler above's request.
-  }
   async function registerAttendee(e) {
     e.preventDefault();
     if (!selectedEventId || busy) return;
