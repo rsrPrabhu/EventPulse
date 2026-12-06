@@ -3,11 +3,14 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import client from '@prometheus-io/client';
 import { createStore, HttpError } from './store.js';
+import { createPostgresStore } from './postgres.js';
 import { requireAdmin } from './auth.js';
 
 const app = express();
 const rootDir = dirname(dirname(fileURLToPath(import.meta.url)));
-const store = createStore(process.env.EVENTPULSE_DATA_FILE || join(rootDir, 'data', 'events.json'));
+const store = process.env.DATABASE_URL
+  ? createPostgresStore(process.env.DATABASE_URL)
+  : createStore(process.env.EVENTPULSE_DATA_FILE || join(rootDir, 'data', 'events.json'));
 const registry = new client.Registry();
 client.collectDefaultMetrics({ prefix: 'event_pulse_', register: registry });
 const requests = new client.Counter({
@@ -60,4 +63,10 @@ if (process.env.NODE_ENV === 'production' && (!process.env.EVENTPULSE_ADMIN_TOKE
 }
 const port = Number(process.env.PORT || 3001);
 if (!Number.isSafeInteger(port) || port < 1 || port > 65535) throw new Error('Invalid PORT');
-app.listen(port, () => console.log('EventPulse API listening on port ' + port));
+try {
+  if (store.init) await store.init();
+  app.listen(port, () => console.log('EventPulse API listening on port ' + port));
+} catch (error) {
+  console.error('EventPulse database initialization failed:', error.message);
+  process.exit(1);
+}
