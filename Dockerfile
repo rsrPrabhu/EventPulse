@@ -14,6 +14,7 @@ COPY package*.json ./
 RUN npm install --omit=dev --no-audit --no-fund && npm cache clean --force
 COPY --from=build /app/dist ./dist
 COPY server ./server
+COPY db ./db
 COPY data ./data
 RUN chown -R node:node /app/data
 USER node
