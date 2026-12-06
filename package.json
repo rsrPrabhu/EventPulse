@@ -7,15 +7,18 @@
     "dev": "concurrently \"node server/index.js\" \"vite\"",
     "build": "vite build",
     "start": "node server/index.js",
-    "check": "node --check server/index.js && node --check server/store.js && node --check server/auth.js",
+    "check": "node --check server/index.js && node --check server/store.js && node --check server/auth.js && node --check server/postgres.js",
     "test": "node --test tests/*.test.js"
   },
-  "engines": { "node": ">=22 <23" },
+  "engines": {
+    "node": ">=22 <23"
+  },
   "dependencies": {
     "express": "^4.21.2",
     "@prometheus-io/client": "^0.16.1",
     "react": "^18.3.1",
-    "react-dom": "^18.3.1"
+    "react-dom": "^18.3.1",
+    "pg": "^8.13.1"
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^4.3.4",
