@@ -63,6 +63,6 @@ jobs:
             sleep 2
           done
           test "$ready" = true
-          curl --fail --silent --header "Authorization: Bearer $token" http://127.0.0.1:3001/api/events | grep -q '\\['
+          curl --fail --silent --header "Authorization: Bearer $token" http://127.0.0.1:3001/api/events | node -e "let s=''; process.stdin.on('data', c=>s+=c); process.stdin.on('end',()=>{ if (!Array.isArray(JSON.parse(s))) process.exit(1); });"
           status="$(curl --silent --output /dev/null --write-out '%{http_code}' http://127.0.0.1:3001/api/events)"
           test "$status" = 401
