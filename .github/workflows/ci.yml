@@ -4,12 +4,31 @@ on:
   push:
     branches: [main, dev/eventpulse-delivery-20261206]
   pull_request:
-    branches: [main]
+    branches: [main, dev/eventpulse-delivery-20261206]
 
 permissions:
   contents: read
 
 jobs:
+  application:
+    name: Node tests and React build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Check server syntax
+        run: npm run check
+      - name: Run regression tests
+        run: npm test
+      - name: Build frontend
+        run: npm run build
+
   terraform-validate:
     name: Validate Terraform
     runs-on: ubuntu-latest
@@ -17,22 +36,17 @@ jobs:
       run:
         working-directory: infra
     steps:
-      - name: Check out source
-        uses: actions/checkout@v4
-      - name: Set up Terraform
-        uses: hashicorp/setup-terraform@v3
-      - name: Initialize without a remote backend
-        run: terraform init -backend=false
-      - name: Check Terraform formatting
-        run: terraform fmt -check -recursive
-      - name: Validate Terraform configuration
-        run: terraform validate
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+      - run: terraform init -backend=false
+      - run: terraform fmt -check -recursive
+      - run: terraform validate
 
   docker-build:
-    name: Build Docker image
+    name: Build container on GitHub runner
     runs-on: ubuntu-latest
+    needs: application
     steps:
-      - name: Check out source
-        uses: actions/checkout@v4
-      - name: Build EventPulse application image
+      - uses: actions/checkout@v4
+      - name: Build EventPulse application image remotely
         run: docker build --tag event-pulse:${{ github.sha }} .
