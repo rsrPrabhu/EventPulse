@@ -61,6 +61,19 @@ function App() {
     catch (err) { publishMessage(err.message, true); }
     finally { setBusy(false); }
   }
+  async function perform(fn, success) {
+    if (busy) return;
+    setBusy(true);
+    publishMessage('');
+    try {
+      setEvents(await fn());
+      publishMessage(success);
+    } catch (err) {
+      publishMessage(err.message, true);
+    } finally {
+      setBusy(false);
+    }
+  }
   async function createEvent(e) {
     e.preventDefault();
     if (busy) return;
