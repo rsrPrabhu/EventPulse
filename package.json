@@ -6,8 +6,11 @@
   "scripts": {
     "dev": "concurrently \"node server/index.js\" \"vite\"",
     "build": "vite build",
-    "start": "node server/index.js"
+    "start": "node server/index.js",
+    "check": "node --check server/index.js && node --check server/store.js && node --check server/auth.js",
+    "test": "node --test tests/*.test.js"
   },
+  "engines": { "node": ">=22 <23" },
   "dependencies": {
     "express": "^4.21.2",
     "@prometheus-io/client": "^0.16.1",
