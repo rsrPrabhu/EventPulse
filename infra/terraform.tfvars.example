@@ -1,5 +1,5 @@
 subscription_id = "replace-with-your-azure-subscription-id"
-github_oidc_subject = "repo:rsrPrabhu/EventPulse:ref:refs/heads/main"
+github_oidc_subject = "repo:rsrPrabhu@18503439/EventPulse@1486178029:ref:refs/heads/main"
 
 project_name = "eventpulse"
 environment  = "dev"

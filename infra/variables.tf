@@ -6,7 +6,7 @@ variable "subscription_id" {
 variable "github_oidc_subject" {
   description = "Exact immutable OIDC subject emitted by GitHub Actions for the trusted main branch."
   type        = string
-  default     = "repo:rsrPrabhu/EventPulse:ref:refs/heads/main"
+  default     = "repo:rsrPrabhu@18503439/EventPulse@1486178029:ref:refs/heads/main"
 }
 
 variable "project_name" {
