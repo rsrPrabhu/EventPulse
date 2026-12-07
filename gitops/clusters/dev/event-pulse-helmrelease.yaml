@@ -25,7 +25,7 @@ spec:
   values:
     image:
       repository: acreventpulsedevj897ad.azurecr.io/event-pulse
-      tag: b6e945303679b55a4c713ad330b8716e292d1075
+      tag: ec03a03fb423e0c7e7c592358fa49a2e8a267bb2
       pullPolicy: IfNotPresent
     service:
       type: LoadBalancer
