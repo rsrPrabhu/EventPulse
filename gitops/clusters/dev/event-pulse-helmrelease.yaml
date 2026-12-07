@@ -25,7 +25,7 @@ spec:
   values:
     image:
       repository: acreventpulsedevj897ad.azurecr.io/event-pulse
-      tag: ec03a03fb423e0c7e7c592358fa49a2e8a267bb2
+      tag: 75751086300637ac36dcad6a35b1e74fa1a367a5
       pullPolicy: IfNotPresent
     service:
       type: ClusterIP
