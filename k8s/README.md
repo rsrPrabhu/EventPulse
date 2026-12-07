@@ -25,7 +25,7 @@ The `overlays/aks` Kustomize overlay replaces the local image name with the Azur
 
 ```bash
 az acr login --name acrnotesdevkzht1x
-docker buildx build --platform linux/amd64 --push -t acrnotesdevkzht1x.azurecr.io/event-pulse:v2 .
+docker buildx build --platform linux/amd64 --push -t acreventpulsedevj897ad.azurecr.io/event-pulse:v2 .
 kubectl apply -k k8s/overlays/aks
 kubectl rollout status deployment/event-pulse -n event-pulse
 ```

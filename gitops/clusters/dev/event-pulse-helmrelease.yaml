@@ -24,7 +24,7 @@ spec:
       interval: 1m
   values:
     image:
-      repository: acrnotesdevkzht1x.azurecr.io/event-pulse
+      repository: acreventpulsedevj897ad.azurecr.io/event-pulse
       tag: b6e945303679b55a4c713ad330b8716e292d1075
       pullPolicy: IfNotPresent
     service:

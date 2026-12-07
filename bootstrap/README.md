@@ -6,7 +6,7 @@ It is separate because a Terraform backend must exist before the main infrastruc
 
 ## What it creates
 
-- Resource Group: `rg-notes-tfstate-dev`
+- Resource Group: `rg-eventpulse-tfstate-dev`
 - Storage Account: a globally unique `sttfstate...` name
 - Private Blob container: `tfstate`
 - `Storage Blob Data Contributor` role assignment for the signed-in Terraform user

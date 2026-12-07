@@ -14,6 +14,6 @@ output "backend_container_name" {
 }
 
 output "backend_state_key" {
-  value       = "notes-dev.terraform.tfstate"
+  value       = "eventpulse-dev.terraform.tfstate"
   description = "State blob name for the main infrastructure configuration."
 }

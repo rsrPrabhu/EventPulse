@@ -6,7 +6,7 @@ resources:
 
 images:
   - name: event-pulse
-    newName: acrnotesdevkzht1x.azurecr.io/event-pulse
+    newName: acreventpulsedevj897ad.azurecr.io/event-pulse
     newTag: v2
 
 patches:
