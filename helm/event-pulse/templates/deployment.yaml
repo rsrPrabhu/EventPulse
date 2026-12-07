@@ -21,6 +21,12 @@ spec:
         - name: event-pulse
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
           imagePullPolicy: {{ .Values.image.pullPolicy }}
+          env:
+            - name: EVENTPULSE_ADMIN_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.adminToken.existingSecret }}
+                  key: {{ .Values.adminToken.key }}
           ports:
             - name: http
               containerPort: 3001

@@ -28,4 +28,4 @@ spec:
       tag: ec03a03fb423e0c7e7c592358fa49a2e8a267bb2
       pullPolicy: IfNotPresent
     service:
-      type: LoadBalancer
+      type: ClusterIP
